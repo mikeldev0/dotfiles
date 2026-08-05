@@ -12,6 +12,9 @@ modelos (OpenAI real, OpenCode Zen/Go, etc.). Estado en esta máquina:
   apunta Codex al proxy
 - El catálogo de modelos generado (`~/.codex/opencodex-catalog.json`) y los
   logs/estado (`usage.jsonl`, `service.log`, `responses-state.json`) no se versionan
+- `opencodex-proxy.service` es el unit de systemd (user) que mantiene el proxy
+  vivo: se renderiza con `{{HOME}}` y se instala en
+  `~/.config/systemd/user/opencodex-proxy.service`
 
 Instalación típica:
 
@@ -19,4 +22,6 @@ Instalación típica:
 npm install -g @bitkyc08/opencodex
 cp ~/.dotfiles/opencodex/config.json.example ~/.opencodex/config.json
 # editar apiKeys y arrancar el servicio (codexAutoStart: true lo mantiene vivo)
+systemctl --user daemon-reload
+systemctl --user enable --now opencodex-proxy
 ```

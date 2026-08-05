@@ -18,9 +18,13 @@ proxy opencodex).
 ├── git/                       # .gitconfig global
 ├── codex/                     # Config de Codex (~/.codex), plantilla {{HOME}}
 ├── opencode/                  # Config de OpenCode (~/.config/opencode)
-├── opencodex/                 # Plantilla del proxy local (sin claves)
+├── opencodex/                 # Plantilla del proxy local (sin claves) + unit systemd
 ├── codex-desktop/             # Flags de Codex Desktop (Electron)
-└── environment.d/             # Variables de entorno (NVIDIA offload)
+├── environment.d/             # Variables de entorno (NVIDIA offload)
+├── btop/ htop/                # Monitores de sistema
+├── gh/                        # Config de GitHub CLI (sin tokens)
+├── vscode/ cursor/            # Settings de editores
+└── scripts/install-configs.sh # Aplica y enlaza todo lo anterior
 ```
 
 ## Uso

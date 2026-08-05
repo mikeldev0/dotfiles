@@ -50,4 +50,19 @@ else
   info "~/.opencodex/config.json ya existe (no se toca: contiene claves privadas)"
 fi
 
+# Unit de systemd del proxy (se renderiza; recarga el daemon el usuario)
+mkdir -p "$HOME/.config/systemd/user"
+render "$DOTFILES/opencodex/opencodex-proxy.service" > "$HOME/.config/systemd/user/opencodex-proxy.service"
+info "opencodex-proxy.service renderizado (systemctl --user daemon-reload para activarlo)"
+
+# ── Btop / Htop / gh / VS Code / Cursor ───────────────────────────
+mkdir -p "$HOME/.config/btop" "$HOME/.config/htop" "$HOME/.config/gh" \
+         "$HOME/.config/Code/User" "$HOME/.config/Cursor/User"
+ln -sf "$DOTFILES/btop/btop.conf" "$HOME/.config/btop/btop.conf"
+ln -sf "$DOTFILES/htop/htoprc" "$HOME/.config/htop/htoprc"
+ln -sf "$DOTFILES/gh/config.yml" "$HOME/.config/gh/config.yml"
+ln -sf "$DOTFILES/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
+ln -sf "$DOTFILES/cursor/settings.json" "$HOME/.config/Cursor/User/settings.json"
+info "btop, htop, gh, VS Code y Cursor enlazados"
+
 info "Listo. Reinicia Codex/OpenCode si estaban abiertos."
