@@ -1,5 +1,11 @@
 [user]
-	email = mikel.e.g.2004@gmail.com
-	name = mikeldev0
+	email = mikel.echeverria@biodatup.com
+	name = MikelBiodatup
 [credential]
 	helper = store
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
