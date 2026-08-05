@@ -64,7 +64,7 @@ install_packages() {
         fedora|rhel|centos) 
             local fedora_pkgs=(
                 "${common_pkgs[@]}"
-                fd-find bat ripgrep docker docker-compose-plugin python3-pip neofetch lsd prename
+                fd-find bat ripgrep docker docker-compose-plugin python3-pip fastfetch lsd prename
                 make gcc zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel 
                 openssl-devel tk-devel libffi-devel xz-devel perl-File-Rename
             )
@@ -197,15 +197,17 @@ setup_dotfiles() {
 
     # Ensure we are linking from the right place
     if [[ ! -d "$dotfiles_dir" ]]; then
-        warn "$dotfiles_dir does not exist. Skipping symlinks."
-        return
+        # Try finding it in the current directory if $HOME/.dotfiles missing
+        dotfiles_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+        info "Using current directory for dotfiles: $dotfiles_dir"
     fi
 
+    # Create symlinks
     ln -sf "$dotfiles_dir/zsh/.zshrc" "$HOME/.zshrc"
     ln -sf "$dotfiles_dir/zsh/.p10k.zsh" "$HOME/.p10k.zsh"
     ln -sf "$dotfiles_dir/git/.gitconfig" "$HOME/.gitconfig"
     
-    info "Symlinks created."
+    info "Symlinks created successfully."
 }
 
 # ─── Finalize ────────────────────────────────────────────────────────────────
