@@ -1,0 +1,5 @@
+# Local / machine-specific (nunca versionar secretos)
+.env
+*.bak
+*.local
+.DS_Store

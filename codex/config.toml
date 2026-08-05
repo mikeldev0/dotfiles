@@ -1,0 +1,243 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+model = "opencode-zen/deepseek-v4-flash-free"
+model_reasoning_effort = "max"
+personality = "pragmatic"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+sandbox_mode = "workspace-write"
+allow_login_shell = false
+model_auto_compact_token_limit = 204000
+model_verbosity = "low"
+model_reasoning_summary = "concise"
+web_search = "live"
+check_for_update_on_startup = true
+file_opener = "none"
+history = { persistence = "none" }
+service_tier = "default"
+project_root_markers = [".git", ".hg", ".sl"]
+developer_instructions = "User speaks Spanish. Reply in Spanish unless told otherwise. Be concise."
+
+compact_prompt = """
+Keep architecture decisions, folder structure, and project conventions.
+Prioritize AGENTS.md rules.
+"""
+model_catalog_json = "{{HOME}}/.codex/opencodex-catalog.json"
+# Auto-injected by opencodex
+openai_base_url = "http://127.0.0.1:10100/v1"
+
+[shell_environment_policy]
+inherit = "core"
+
+[agents]
+max_threads = 4
+max_depth = 1
+
+[projects."{{HOME}}/Proyectos/pint-ec-api"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Proyectos"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Proyectos/pint-ec-frontend"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Proyectos/new-frontend"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Documentos/PINT-EC"]
+trust_level = "trusted"
+
+[projects."{{HOME}}"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Proyectos/nnbi"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/code-leaks"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/obsidian/trabajo"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Proyectos/pint-ec-front"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Documentos/Codex/2026-07-30/p"]
+trust_level = "trusted"
+
+[projects."{{HOME}}/Documentos/Codex"]
+trust_level = "trusted"
+
+[notice]
+"hide_gpt-5.1-codex-max_migration_prompt" = true
+fast_default_opt_out = true
+hide_rate_limit_model_nudge = true
+
+[notice.model_migrations]
+"gpt-5.1-codex-max" = "gpt-5.2-codex"
+"gpt-5.3-codex" = "gpt-5.5"
+
+[features]
+js_repl = false
+multi_agent = true
+prevent_idle_sleep = true
+goals = true
+memories = true
+undo = true
+fast_mode = true
+
+[tui]
+notifications = true
+theme = "catppuccin-mocha"
+status_line = ["model-with-reasoning", "context-remaining", "git-branch", "five-hour-limit", "current-dir"]
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+"gpt-5.6-sol" = 4
+
+[plugins."google-calendar@openai-curated"]
+enabled = true
+
+[plugins."gmail@openai-curated"]
+enabled = true
+
+[plugins."google-drive@openai-curated"]
+enabled = true
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."slack@openai-curated"]
+enabled = true
+
+[plugins."superpowers@openai-curated"]
+enabled = true
+
+[plugins."codex-security@openai-curated"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[plugins."sites@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[marketplaces.openai-primary-runtime]
+last_updated = "2026-08-03T09:17:35Z"
+source_type = "local"
+source = "{{HOME}}/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.openai-bundled]
+last_updated = "2026-08-05T12:04:39Z"
+source_type = "local"
+source = "{{HOME}}/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[desktop]
+ambient-suggestions-enabled = true
+appearanceLightCodeThemeId = "codex"
+appearanceDarkCodeThemeId = "codex"
+sansFontSize = 14
+codeFontSize = 13
+preventSleepWhileRunning = true
+keepRemoteControlAwakeWhilePluggedIn = true
+git-branch-prefix = ""
+conversationDetailMode = "STEPS_COMMANDS"
+followUpQueueMode = "queue"
+usePointerCursors = true
+appearanceTheme = "system"
+enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "max"]
+show-context-window-usage = true
+
+[desktop.appearanceLightChromeTheme]
+accent = "#0169cc"
+contrast = 45
+ink = "#0d0d0d"
+opaqueWindows = false
+surface = "#ffffff"
+
+[desktop.appearanceLightChromeTheme.fonts]
+
+[desktop.appearanceLightChromeTheme.semanticColors]
+diffAdded = "#00a240"
+diffRemoved = "#e02e2a"
+skill = "#751ed9"
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#0169cc"
+contrast = 60
+ink = "#fcfcfc"
+opaqueWindows = false
+surface = "#111111"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#00a240"
+diffRemoved = "#e02e2a"
+skill = "#b06dff"
+
+[desktop.open-in-target-preferences]
+global = "zed"
+
+[desktop.open-in-target-preferences.perPath]
+"{{HOME}}/Proyectos/pint-ec-api" = "zed"
+
+[mcp_servers.enhanced-postgres-mcp]
+command = "enhanced-postgres-mcp"
+args = ["postgresql://postgres:postgres@127.0.0.1:5432/pint-ec"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp"]
+
+[mcp_servers.node_repl]
+args = []
+command = "/opt/codex-desktop/resources/node_repl"
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = ""
+NODE_REPL_NODE_PATH = "/opt/codex-desktop/resources/node-runtime/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "{{HOME}}/.codex"
+CODEX_HOME = "{{HOME}}/.codex"
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "14e425736668bf21b5b39f2cc022ee8684728617fb5c49f35533c2e349f47193,6d25aa7656feac858f3a3bdaea5bcbab0dbfd426c9de8e6931ce90c399ee8e4f,a6fe19f7fcbbf1e9e73ef1039ecf34daf9908ea41a2bb795d4c3c4421cd995c9,6c8c9a14291e95ae4f4fc24699b00613f95a31275b199302f935f3e7b7564c19"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.721.81911"
+
+[mcp_servers.node_repl.tools]
+
+[mcp_servers.node_repl.tools.js]
+approval_mode = "approve"

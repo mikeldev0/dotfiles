@@ -1,0 +1,66 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "postgres": {
+      "type": "local",
+      "command": [
+        "enhanced-postgres-mcp",
+        "postgresql://postgres:postgres@127.0.0.1:5432/pint-ec"
+      ]
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "@playwright/mcp@latest"],
+      "enabled": true
+    },
+    "codegraph": {
+      "type": "local",
+      "command": [
+        "codegraph",
+        "serve",
+        "--mcp"
+      ],
+      "enabled": true
+    }
+  },
+  "plugin": ["@warp-dot-dev/opencode-warp@0.1.5"],
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://spark-bio.local:11434/v1"
+      },
+      "models": {
+        "glm-4.7-flash": {
+          "name": "GLM 4.7 Flash"
+        },
+        "gpt-oss:120b": {
+          "name": "GPT OSS 120b"
+        },
+        "devstral-2:123b": {
+          "name": "Devstral 2 123b"
+        },
+        "nemotron-3-nano": {
+          "name": "Nemotron 3 Nano"
+        }
+      }
+    },
+    "omnirouter": {
+      "name": "OmniRouter",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:20128/v1"
+      },
+      "models": {
+        "cx/gpt-5.4": {
+          "name": "GPT 5.4"
+        }
+      }
+    }
+  },
+  "disabled_providers": [
+    "omnirouter",
+    "ollama"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "base_instructions": "",
+      "context_window": 131072,
+      "default_verbosity": "low",
+      "display_name": "hf.co/unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL",
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "priority": 0,
+      "shell_type": "default",
+      "slug": "hf.co/unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL",
+      "support_verbosity": true,
+      "supported_in_api": true,
+      "supported_reasoning_levels": [],
+      "supports_parallel_tool_calls": false,
+      "supports_reasoning_summaries": false,
+      "truncation_policy": {
+        "limit": 10000,
+        "mode": "bytes"
+      },
+      "visibility": "list"
+    }
+  ]
+}

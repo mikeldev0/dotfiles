@@ -1,43 +1,52 @@
-# Dotfiles Repository for Linux Mint Productivity
+# Dotfiles Repository
 
-Este repositorio contiene la configuración y scripts necesarios para dejar tu entorno Linux Mint listo para máxima productividad.
+Configuración y scripts para dejar un entorno Linux (Fedora, Ubuntu, Mint,
+macOS) listo para productividad, incluyendo la pila de IA (Codex, OpenCode y el
+proxy opencodex).
 
-## Estructura de archivos
+## Estructura
 
 ```
 .dotfiles/
-├── README.md
-├── setup_mint_productividad.sh  # Script principal de instalación de paquetes y herramientas
-├── install.sh                   # Script para crear enlaces simbólicos de configuración
-├── zsh/                         # Configuración de Zsh
-│   ├── .zshrc                   # Configuración principal de Zsh (alias, plugins, etc.)
-│   └── .p10k.zsh                # Configuración del tema Powerlevel10k
-└── git/                         # Configuración de Git
-    └── .gitconfig               # Configuración global de Git
+├── README.md                  # Este archivo
+├── CHEATSHEET.txt             # Ayuda rápida de aliases (ayuda / tips)
+├── install.sh                 # Paquetes + symlinks base (zsh, git)
+├── universal_install.sh       # Instalador multi-distro
+├── scripts/
+│   └── install-configs.sh     # Aplica configs de Codex/OpenCode/opencodex
+├── zsh/                       # Zsh: .zshrc, aliases, funciones, p10k
+├── git/                       # .gitconfig global
+├── codex/                     # Config de Codex (~/.codex), plantilla {{HOME}}
+├── opencode/                  # Config de OpenCode (~/.config/opencode)
+├── opencodex/                 # Plantilla del proxy local (sin claves)
+├── codex-desktop/             # Flags de Codex Desktop (Electron)
+└── environment.d/             # Variables de entorno (NVIDIA offload)
 ```
-
-_(La estructura puede variar)_
-
----
 
 ## Uso
 
-1.  Clona el repositorio:
+1. Clona y ejecuta los scripts:
 
-    ```bash
-    git clone https://github.com/mikeldev0/dotfiles.git ~/.dotfiles
-    ```
-    
-2.  Navega al directorio y ejecuta los scripts de instalación:
-    ```bash
-    cd ~/.dotfiles
-    ./setup_mint_productividad.sh # Instala paquetes y herramientas
-    ./install.sh                  # Crea los enlaces simbólicos necesarios
-    ```
-3.  Reinicia la terminal o cierra y vuelve a abrir sesión para aplicar todos los cambios.
+   ```bash
+   git clone https://github.com/mikeldev0/dotfiles.git ~/.dotfiles
+   cd ~/.dotfiles
+   ./universal_install.sh   # o install.sh según distro
+   ./scripts/install-configs.sh
+   ```
 
----
+2. `install-configs.sh` renderiza los `{{HOME}}` de `codex/`, enlaza la config
+   de OpenCode/Codex Desktop/entorno y copia la plantilla del proxy opencodex
+   (sin claves) la primera vez.
+
+3. Reinicia la terminal (y Codex/OpenCode si estaban abiertos).
+
+## Privacidad
+
+Este repo es público: **no se versionan secretos**. Tokens de GitHub, `apiKey`s
+del proxy, `auth.json` de Codex y `hosts.yml` de gh quedan fuera. Las variables
+locales (tokens, URLs de BD) se definen en `~/.config/environment.d` o en
+archivos no versionados.
 
 ### Contribuciones
 
-Pull requests son bienvenidas para mejorar aliases, scripts o añadir nuevas herramientas.
+Pull requests bienvenidas para mejorar aliases, scripts o añadir herramientas.

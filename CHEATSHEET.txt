@@ -25,6 +25,10 @@
    notify_when_done [cmd] -> Ejecuta un comando y te avisa al terminar (exito/error)
    alert                  -> Envia una notificacion de "Terminal Finished"
 
+   🤖 CODEX / OPENCODE / PROXY
+   install-configs -> Aplica configs de Codex, OpenCode y opencodex desde dotfiles
+   codex           -> CLI de Codex (config en ~/.codex, proxy en 127.0.0.1:10100)
+
    🦞 OPENCLAW (Solo VPS/Local)
    neo               -> Alias de openclaw
    neo status/doctor -> Control del asistente

@@ -111,3 +111,20 @@ if [[ $- == *i* ]]; then
   # neofetch desactivado en el inicio para evitar error de Instant Prompt de P10k
   # neofetch
 fi
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"
+
+# Variables locales (tokens, URLs de BD, etc.) no se versionan:
+# definirlas en ~/.config/environment.d o en un archivo que no esté en el repo.
