@@ -24,8 +24,9 @@ proxy opencodex).
 ├── btop/ htop/                # Monitores de sistema
 ├── gh/                        # Config de GitHub CLI (sin tokens)
 ├── vscode/ cursor/            # Settings de editores
+├── nvim/                       # Configuración de Neovim (NvChad) + agentes IA
 └── scripts/install-configs.sh # Aplica y enlaza todo lo anterior
-```
+``` 
 
 ## Uso
 
@@ -43,6 +44,18 @@ proxy opencodex).
    (sin claves) la primera vez.
 
 3. Reinicia la terminal (y Codex/OpenCode si estaban abiertos).
+
+## Neovim
+
+La configuración vive en `nvim/` y se enlaza a `~/.config/nvim`:
+
+```bash
+ln -sfn "$HOME/.dotfiles/nvim" "$HOME/.config/nvim"
+```
+
+Al abrir Neovim por primera vez, `lazy.nvim` instalará los plugins. Los
+servidores de lenguaje pueden gestionarse con `:Mason`; la guía completa está en
+`nvim/CHEATSHEET.md` y dentro del editor con `<Space>hh`.
 
 ## Privacidad
 

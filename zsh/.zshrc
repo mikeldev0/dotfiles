@@ -1,3 +1,10 @@
+# ─── FASTFETCH (inicio interactivo) ───────────────────────
+# Se ejecuta antes del Instant Prompt para que el resumen quede arriba
+# del prompt y no interfiera con la inicialización de Powerlevel10k.
+if [[ $- == *i* && -t 1 && -x "$HOME/.local/bin/fastfetch" && -r "$HOME/.config/fastfetch/config.jsonc" ]]; then
+  "$HOME/.local/bin/fastfetch" --config "$HOME/.config/fastfetch/config.jsonc"
+fi
+
 # ─── POWERLEVEL10K INSTANT PROMPT ─────────────────────────
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
@@ -95,14 +102,15 @@ setopt hist_ignore_all_dups
 
 # ─── PATHS ────────────────────────────────────────────────
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.jbang/bin:$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"
+export ANDROID_HOME="/usr/lib/android-sdk"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
 [[ -d /home/linuxbrew/.linuxbrew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PATH="$HOME/.jbang/currentjdk/bin:$PATH"
 export JAVA_HOME="$HOME/.jbang/currentjdk"
 alias j!=jbang
 export PATH="$HOME/.lmstudio/bin:$PATH"
 export PATH="$HOME/.npm-global/bin:$PATH"
-[[ -f ~/.openclaw/completions/openclaw.zsh ]] && source ~/.openclaw/completions/openclaw.zsh
-alias neo='openclaw'
+export PATH="$HOME/vllm/.venv/bin:$PATH"
 
 # ─── NEOFETCH (interactivo) ──────────────
 if [[ $- == *i* ]]; then
@@ -110,6 +118,13 @@ if [[ $- == *i* ]]; then
   alias neofetch='neofetch --jp2a ~/.dotfiles/zsh/logo.png --size 550 --color_blocks off --disable infobar'
   # neofetch desactivado en el inicio para evitar error de Instant Prompt de P10k
   # neofetch
+fi
+
+# ─── NEOVIM Y GO ─────────────────────────
+[[ -d /opt/nvim-linux-x86_64/bin ]] && export PATH="/opt/nvim-linux-x86_64/bin:$PATH"
+if [[ -x /usr/local/go/bin/go ]]; then
+  export PATH="/usr/local/go/bin:$PATH"
+  export PATH="$PATH:$(/usr/local/go/bin/go env GOPATH)/bin"
 fi
 
 # pnpm

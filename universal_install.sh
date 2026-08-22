@@ -90,7 +90,7 @@ install_packages() {
     apt)
       sudo apt update -qq
       sudo apt install -y -qq --no-install-recommends \
-        zsh curl git fzf zoxide neofetch bat ripgrep fd-find
+        zsh curl git fzf zoxide neofetch bat ripgrep fd-find shfmt
 
       # lsd via cargo if apt package missing
       if ! command -v lsd >/dev/null 2>&1; then
@@ -104,19 +104,19 @@ install_packages() {
 
     dnf)
       sudo dnf install -y \
-        zsh curl git fzf zoxide fastfetch bat ripgrep fd-find lsd
+        zsh curl git fzf zoxide fastfetch bat ripgrep fd-find lsd shfmt
       ;;
 
     pacman)
       sudo pacman -Syu --noconfirm --needed \
-        zsh curl git fzf zoxide starship fastfetch bat ripgrep fd lsd
+        zsh curl git fzf zoxide starship fastfetch bat ripgrep fd lsd shfmt
       ;;
 
     brew)
       ensure_homebrew
       brew update
       brew install \
-        zsh curl git fzf zoxide starship fastfetch bat ripgrep fd lsd || true
+        zsh curl git fzf zoxide starship fastfetch bat ripgrep fd lsd shfmt || true
       ;;
 
     *)
@@ -134,6 +134,27 @@ install_packages() {
   # fzf shell integration on macOS
   if [[ "$PKG_MANAGER" == "brew" ]]; then
     "$(brew --prefix)/opt/fzf/install" --all --no-bash --no-fish || true
+  fi
+}
+
+setup_neovim() {
+  log "Setting up Neovim..."
+
+  if ! command -v nvim >/dev/null 2>&1; then
+    case "$PKG_MANAGER" in
+      apt)
+        warn "APT may provide an old Neovim. Install the official release from https://github.com/neovim/neovim/releases."
+        ;;
+      dnf)
+        sudo dnf install -y neovim
+        ;;
+      pacman)
+        sudo pacman -S --noconfirm --needed neovim
+        ;;
+      brew)
+        brew install neovim || true
+        ;;
+    esac
   fi
 }
 
@@ -181,8 +202,17 @@ setup_dotfiles() {
   ln -sfn "$zsh_src" "$HOME/.zshrc"
   ln -sfn "$p10k_src" "$HOME/.p10k.zsh"
 
+  local nvim_src="$script_dir/nvim"
+  [[ -d "$nvim_src" ]] || { error "Missing directory: $nvim_src"; exit 1; }
+  mkdir -p "$HOME/.config"
+  if [[ -e "$HOME/.config/nvim" && ! -L "$HOME/.config/nvim" ]]; then
+    mv "$HOME/.config/nvim" "$HOME/.config/nvim.backup.$(date +%Y%m%d-%H%M%S)"
+  fi
+  ln -sfn "$nvim_src" "$HOME/.config/nvim"
+
   info "Linked ~/.zshrc -> $zsh_src"
   info "Linked ~/.p10k.zsh -> $p10k_src"
+  info "Linked ~/.config/nvim -> $nvim_src"
   info "Skipping ~/.gitconfig by design"
 }
 
@@ -221,6 +251,7 @@ main() {
   detect_os
   install_packages
   setup_shell
+  setup_neovim
   setup_dotfiles
   finalize
 }
