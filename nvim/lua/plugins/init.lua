@@ -111,4 +111,34 @@ return {
       })
     end,
   },
+
+  -- Agentes IA en un terminal lateral persistente
+  {
+    "akinsho/toggleterm.nvim",
+    version = "*",
+    keys = {
+      { "<leader>aa", "<cmd>lua require('configs.agents').toggle('opencode')<cr>", desc = "Agente OpenCode lateral" },
+      { "<leader>ac", "<cmd>lua require('configs.agents').toggle('codex')<cr>", desc = "Agente Codex lateral" },
+      { "<leader>ag", "<cmd>lua require('configs.agents').toggle('gemini')<cr>", desc = "Agente Gemini lateral" },
+      { "<C-\\>", "<cmd>ToggleTerm direction=vertical<cr>", desc = "Terminal lateral" },
+    },
+    opts = {
+      size = function(term)
+        if term.direction == "vertical" then
+          return math.floor(vim.o.columns * 0.40)
+        end
+        return 16
+      end,
+      open_mapping = nil,
+      hide_numbers = true,
+      shade_terminals = false,
+      start_in_insert = true,
+      insert_mappings = true,
+      terminal_mappings = true,
+      persist_size = true,
+      direction = "vertical",
+      close_on_exit = false,
+      shell = vim.o.shell,
+    },
+  },
 }

@@ -26,7 +26,7 @@ proxy opencodex).
 ├── vscode/ cursor/            # Settings de editores
 ├── nvim/                       # Configuración de Neovim (NvChad) + agentes IA
 └── scripts/install-configs.sh # Aplica y enlaza todo lo anterior
-``` 
+```
 
 ## Uso
 
@@ -56,6 +56,14 @@ ln -sfn "$HOME/.dotfiles/nvim" "$HOME/.config/nvim"
 Al abrir Neovim por primera vez, `lazy.nvim` instalará los plugins. Los
 servidores de lenguaje pueden gestionarse con `:Mason`; la guía completa está en
 `nvim/CHEATSHEET.md` y dentro del editor con `<Space>hh`.
+
+Los agentes IA se abren en un terminal lateral persistente:
+
+```text
+<Space>aa  # OpenCode
+<Space>ac  # Codex
+<Space>ag  # Gemini
+```
 
 ## Privacidad
 

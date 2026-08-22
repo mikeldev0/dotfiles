@@ -16,6 +16,10 @@ El `Leader` es la **barra espaciadora**. Si mantienes pulsada una tecla como `sp
 | Formatear archivo | `Space F` |
 | Git visual | `Space gg` |
 | Lista de problemas | `Space xx` |
+| Agente OpenCode lateral | `Space aa` |
+| Agente Codex lateral | `Space ac` |
+| Agente Gemini lateral | `Space ag` |
+| Terminal lateral normal | `Ctrl+\` |
 | Guía rápida | `Space hh` |
 
 ## Código y LSP
@@ -47,3 +51,13 @@ El `Leader` es la **barra espaciadora**. Si mantienes pulsada una tecla como `sp
 Ejecuta `:Mason` dentro de Neovim. Escribe el nombre del servidor (por ejemplo `rust_analyzer`, `gopls`, `clangd`) y pulsa `i` para instalarlo. Después reinicia Neovim.
 
 Si usas un proyecto nuevo con TypeScript/Python/etc., abre un archivo del proyecto y comprueba el LSP con `:LspInfo`.
+
+## Agentes IA
+
+El agente se abre a la derecha en un terminal persistente: puedes ocultarlo y volver a mostrarlo sin perder la conversación.
+
+- `Espacio aa`: OpenCode (recomendado aquí)
+- `Espacio ac`: Codex CLI
+- `Espacio ag`: Gemini CLI
+
+Para salir del terminal hacia el código usa `Esc Esc`; para moverte entre ventanas usa `Ctrl+w` seguido de `h`, `j`, `k` o `l`.

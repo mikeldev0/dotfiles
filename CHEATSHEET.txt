@@ -23,6 +23,7 @@
 
    📝 NEOVIM
    Space hh          -> Guia rapida de Neovim
+   Space aa/ac/ag    -> Agente IA lateral: OpenCode / Codex / Gemini
    Ctrl+p / Space /  -> Buscar archivos / texto
    Space e           -> Explorador
    gd / K            -> Definicion / documentacion
