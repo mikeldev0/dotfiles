@@ -1,8 +1,7 @@
 # Dotfiles Repository
 
 Configuración y scripts para dejar un entorno Linux (Fedora, Ubuntu, Mint,
-macOS) listo para productividad, incluyendo la pila de IA (Codex, OpenCode y el
-proxy opencodex).
+macOS) listo para productividad, incluyendo la pila de IA (Codex y OpenCode).
 
 ## Estructura
 
@@ -13,12 +12,11 @@ proxy opencodex).
 ├── install.sh                 # Paquetes + symlinks base (zsh, git)
 ├── universal_install.sh       # Instalador multi-distro
 ├── scripts/
-│   └── install-configs.sh     # Aplica configs de Codex/OpenCode/opencodex
+│   └── install-configs.sh     # Aplica configs de Codex/OpenCode
 ├── zsh/                       # Zsh: .zshrc, aliases, funciones, p10k
 ├── git/                       # .gitconfig global
 ├── codex/                     # Config de Codex (~/.codex), plantilla {{HOME}}
 ├── opencode/                  # Config de OpenCode (~/.config/opencode)
-├── opencodex/                 # Plantilla del proxy local (sin claves) + unit systemd
 ├── codex-desktop/             # Flags de Codex Desktop (Electron)
 ├── environment.d/             # Variables de entorno (NVIDIA offload)
 ├── btop/ htop/                # Monitores de sistema
@@ -36,12 +34,11 @@ proxy opencodex).
    git clone https://github.com/mikeldev0/dotfiles.git ~/.dotfiles
    cd ~/.dotfiles
    ./universal_install.sh   # o install.sh según distro
-   ./scripts/install-configs.sh
+   bash scripts/install-configs.sh
    ```
 
-2. `install-configs.sh` renderiza los `{{HOME}}` de `codex/`, enlaza la config
-   de OpenCode/Codex Desktop/entorno y copia la plantilla del proxy opencodex
-   (sin claves) la primera vez.
+2. `install-configs.sh` renderiza los `{{HOME}}` de `codex/` y enlaza las
+   configuraciones de OpenCode, Codex Desktop y el entorno.
 
 3. Reinicia la terminal (y Codex/OpenCode si estaban abiertos).
 
@@ -75,3 +72,26 @@ archivos no versionados.
 ### Contribuciones
 
 Pull requests bienvenidas para mejorar aliases, scripts o añadir herramientas.
+
+## Escritorio de Linux Mint con Cinnamon
+
+Desde la sesión gráfica, ejecuta `./setup_mint_productividad.sh` para instalar
+paquetes, enlazar Zsh, Git y Neovim, y restaurar el escritorio. Si ya tienes
+las dependencias, ejecuta solo `./scripts/install-desktop.sh`.
+
+La copia incluye Polybar (módulos, scripts e iconos), Rofi, Kitty, Fastfetch,
+Plank, Flameshot, el inicio automático, los ajustes de Cinnamon y Nemo y
+el applet local de Spotify. El instalador adapta las rutas al usuario y
+guarda los archivos sustituidos y las preferencias de dconf anteriores en
+`~/.dotfiles-desktop-backup.*`. Cierra sesión y vuelve a entrar para iniciar
+Polybar y Plank con la configuración restaurada.
+
+Las aplicaciones fijadas en Plank y las extensiones y applets de terceros
+de Cinnamon requieren sus instalaciones correspondientes. El menú de
+herramientas de Rofi requiere las CLI que quieras usar. Para activar
+CodexBar, ejecuta `bash ~/.config/polybar/scripts/instalar-codexbar.sh`.
+La configuración de Codex y OpenCode sigue disponible por separado en
+`bash scripts/install-configs.sh`.
+
+La copia omite credenciales, perfiles y sesiones de aplicaciones,
+marcadores privados y números de serie de monitores.

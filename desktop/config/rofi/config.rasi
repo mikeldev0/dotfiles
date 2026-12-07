@@ -1,0 +1,15 @@
+configuration {
+  modi: "drun,window,tools:{{HOME}}/.config/rofi/toolbox.sh";
+  combi-modi: "drun,tools";
+  show-icons: true;
+  icon-theme: "ePapirus-Dark";
+  drun-display-format: "{name}";
+  display-drun: "  Apps";
+  display-window: "󰖯  Ventanas";
+  display-tools: "󰚩  Herramientas";
+  window-format: "{c}  {t}";
+  case-sensitive: false;
+  sort: true;
+  matching: "fuzzy";
+}
+@theme "{{HOME}}/.config/rofi/launcher.rasi"

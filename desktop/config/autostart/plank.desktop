@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Plank
+Comment=Dock inferior
+Exec=plank
+Terminal=false
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
+X-GNOME-Autostart-Delay=4

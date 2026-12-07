@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=CodexBar
+Exec="{{HOME}}/.local/bin/codexbar-linux" --background
+Icon=codexbar
+Terminal=false
+Hidden=false

@@ -17,7 +17,6 @@ alias src='source ~/.zshrc'
 alias c='gh copilot'
 alias ce='gh copilot explain'
 alias cs='gh copilot suggest'
-alias docker='podman'
 
 # ─── GIT ALIASES ───────────────────────────────────────
 alias gs='git status'
@@ -40,5 +39,3 @@ alias tips='cat ~/.dotfiles/CHEATSHEET.txt'
 # ─── NEOFETCH ALIAS ────────────────────────────────────
 alias neofetch='neofetch --jp2a ~/.dotfiles/zsh/logo.png --size 550 --color_blocks off --disable infobar'
 alias neo='openclaw'
-
-alias apt='dnf'

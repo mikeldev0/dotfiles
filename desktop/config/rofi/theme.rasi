@@ -1,0 +1,63 @@
+* {
+    font: "Ubuntu 11";
+}
+
+window {
+    width:            560px;
+    background-color: #161A1F;
+    padding:          10px;
+    border:           0px;
+    border-radius:    14px;
+}
+
+mainbox {
+    background-color: #161A1F;
+    spacing:          8px;
+}
+
+inputbar {
+    children:         [entry];
+    background-color: #232A33;
+    text-color:       #E6EDF3;
+    padding:          8px 12px;
+    border:           0px;
+    border-radius:    10px;
+}
+
+entry {
+    background-color: #232A33;
+    text-color:       #E6EDF3;
+    placeholder:       "Buscar aplicaciones…";
+    placeholder-color: #6B7280;
+}
+
+listview {
+    background-color: #161A1F;
+    lines:            8;
+    spacing:          2px;
+    scrollbar:        false;
+    columns:          1;
+}
+
+element {
+    background-color: #161A1F;
+    text-color:       #E6EDF3;
+    padding:          8px 12px;
+    border:           0px;
+    border-radius:    8px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       #E6EDF3;
+}
+
+element-icon {
+    background-color: transparent;
+    size:             1.2em;
+}
+
+element selected {
+    background-color: #8FD694;
+    text-color:       #0F1115;
+}

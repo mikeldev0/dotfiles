@@ -1,0 +1,50 @@
+* {
+    font: "Cascadia Code NF 11";
+}
+
+window {
+    width:            300px;
+    background-color: #161A1F;
+    padding:          10px;
+    border:           0px;
+    border-radius:    14px;
+}
+
+mainbox {
+    background-color: #161A1F;
+    spacing:          6px;
+}
+
+inputbar {
+    enabled: false;
+}
+
+listview {
+    background-color: #161A1F;
+    lines:            5;
+    spacing:          2px;
+    scrollbar:        false;
+}
+
+element {
+    background-color: #161A1F;
+    text-color:       #E6EDF3;
+    padding:          10px 12px;
+    border:           0px;
+    border-radius:    8px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       #E6EDF3;
+}
+
+element-icon {
+    background-color: transparent;
+    size:             1.1em;
+}
+
+element selected {
+    background-color: #8FD694;
+    text-color:       #0F1115;
+}

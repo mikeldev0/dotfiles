@@ -1,0 +1,51 @@
+
+* {
+  bg:      #12151AF2;
+  bg-alt:  #1B2027;
+  bg-sel:  #8FD694;
+  fg:      #E6EDF3;
+  fg-dim:  #7C8794;
+  accent:  #8FD694;
+  font: "Ubuntu 11";
+}
+window {
+  background-color: @bg;
+  border: 2px;
+  border-color: #232A33;
+  border-radius: 18px;
+  padding: 18px;
+}
+mainbox { background-color: transparent; spacing: 14px; }
+inputbar {
+  children: [prompt, entry];
+  background-color: @bg-alt;
+  border-radius: 12px;
+  padding: 10px 14px;
+  spacing: 10px;
+}
+prompt { text-color: @accent; background-color: transparent; }
+entry {
+  text-color: @fg; background-color: transparent;
+  placeholder: "Buscar…"; placeholder-color: @fg-dim;
+}
+message { background-color: @bg-alt; border-radius: 10px; padding: 8px 12px; }
+textbox { text-color: @fg-dim; background-color: transparent; }
+mode-switcher { spacing: 8px; background-color: transparent; }
+button {
+  padding: 8px 18px; border-radius: 10px;
+  background-color: @bg-alt; text-color: @fg-dim;
+}
+button selected { background-color: @accent; text-color: #0F1115; }
+listview { background-color: transparent; scrollbar: false; fixed-height: true; spacing: 6px; }
+element { background-color: transparent; text-color: @fg; border-radius: 12px; padding: 10px; }
+element-icon { background-color: transparent; }
+element-text { background-color: transparent; text-color: inherit; vertical-align: 0.5; }
+element selected { background-color: @bg-sel; text-color: #0F1115; }
+element alternate.normal { background-color: transparent; }
+
+window { width: 920px; }
+mainbox { children: [inputbar, mode-switcher, listview]; }
+listview { columns: 5; lines: 4; layout: vertical; }
+element { orientation: vertical; spacing: 6px; padding: 14px 6px; }
+element-icon { size: 56px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; }

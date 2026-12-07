@@ -1,0 +1,17 @@
+{
+  "_nota": "Precio de la suscripción al mes (0 = no mostrar comparación) y límites estimados.",
+  "suscripcion_mensual": {
+    "claude": 0,
+    "codex": 20,
+    "gemini": 0,
+    "opencode": 0
+  },
+  "moneda_suscripcion": "$",
+  "gemini_peticiones_dia": 1000,
+  "servicios": [
+    "claude",
+    "codex",
+    "gemini",
+    "opencode"
+  ]
+}

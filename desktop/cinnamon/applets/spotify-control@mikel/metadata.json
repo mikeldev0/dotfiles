@@ -1,0 +1,8 @@
+{
+    "uuid": "spotify-control@mikel",
+    "name": "Spotify Control",
+    "description": "Control minimalista de Spotify via MPRIS: icono de estado, mini-menu con pista y controles, volumen con la rueda.",
+    "version": "1.0.0",
+    "cinnamon-version": ["6.0", "6.2", "6.4", "6.6"],
+    "max-instances": 1
+}

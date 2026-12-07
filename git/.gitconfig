@@ -1,11 +1,19 @@
-[user]
-	email = mikel.echeverria@biodatup.com
-	name = MikelBiodatup
-[credential]
-	helper = store
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
+[user]
+	email = 38868773+mikeldev0@users.noreply.github.com
+	name = mikeldev0
+[pull]
+	ff = only
+[fetch]
+	prune = true
+[init]
+	defaultBranch = main
+[rebase]
+	autoStash = true
+[core]
+	editor = nano

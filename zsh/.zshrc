@@ -23,6 +23,10 @@ unalias zi 2>/dev/null
 zinit ice depth=1; zinit light romkatv/powerlevel10k
 
 # ─── PLUGINS ──────────────────────────────────────────────
+export NVM_DIR="$HOME/.nvm"
+export NVM_LAZY_LOAD=true
+zinit light lukechilds/zsh-nvm
+
 zinit wait lucid for \
   zsh-users/zsh-syntax-highlighting \
   zsh-users/zsh-completions \
@@ -32,8 +36,7 @@ zinit wait lucid for \
   hlissner/zsh-autopair \
   lukechilds/zsh-better-npm-completion \
   changyuheng/zsh-interactive-cd \
-  zdharma-continuum/history-search-multi-word \
-  lukechilds/zsh-nvm
+  zdharma-continuum/history-search-multi-word
 
 # ─── SNIPPETS OH-MY-ZSH ───────────────────────────────────
 zinit snippet OMZL::git.zsh
@@ -66,9 +69,7 @@ command -v pyenv &>/dev/null && {
   eval "$(pyenv init -)"
 }
 
-# ─── NVM (Node.js) ────────────────────────────────────────
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+# ─── NVM (lazy-loaded via zinit/zsh-nvm) ──────────────────
 
 # ─── COMPINIT ─────────────────────────────────────────────
 autoload -Uz compinit && compinit -C
@@ -96,9 +97,10 @@ setopt sharehistory
 setopt hist_ignore_all_dups
 
 # ─── DOTFILES ─────────────────────────────────────────────
-[[ -f ~/.dotfiles/zsh/aliases.zsh ]] && source ~/.dotfiles/zsh/aliases.zsh
-[[ -f ~/.dotfiles/zsh/functions.zsh ]] && source ~/.dotfiles/zsh/functions.zsh
-[[ -f ~/.dotfiles/zsh/.p10k.zsh ]] && source ~/.dotfiles/zsh/.p10k.zsh
+dotfiles_zsh_dir=${${(%):-%N}:A:h}
+[[ -f "$dotfiles_zsh_dir/aliases.zsh" ]] && source "$dotfiles_zsh_dir/aliases.zsh"
+[[ -f "$dotfiles_zsh_dir/functions.zsh" ]] && source "$dotfiles_zsh_dir/functions.zsh"
+[[ -f "$dotfiles_zsh_dir/.p10k.zsh" ]] && source "$dotfiles_zsh_dir/.p10k.zsh"
 
 # ─── PATHS ────────────────────────────────────────────────
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.jbang/bin:$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"
@@ -114,8 +116,8 @@ export PATH="$HOME/vllm/.venv/bin:$PATH"
 
 # ─── NEOFETCH (interactivo) ──────────────
 if [[ $- == *i* ]]; then
-  [[ -f ~/.dotfiles/zsh/logo.png ]] && \
-  alias neofetch='neofetch --jp2a ~/.dotfiles/zsh/logo.png --size 550 --color_blocks off --disable infobar'
+  [[ -f "$dotfiles_zsh_dir/logo.png" ]] && \
+  alias neofetch="neofetch --jp2a ${(q)dotfiles_zsh_dir}/logo.png --size 550 --color_blocks off --disable infobar"
   # neofetch desactivado en el inicio para evitar error de Instant Prompt de P10k
   # neofetch
 fi
@@ -124,7 +126,7 @@ fi
 [[ -d /opt/nvim-linux-x86_64/bin ]] && export PATH="/opt/nvim-linux-x86_64/bin:$PATH"
 if [[ -x /usr/local/go/bin/go ]]; then
   export PATH="/usr/local/go/bin:$PATH"
-  export PATH="$PATH:$(/usr/local/go/bin/go env GOPATH)/bin"
+  export PATH="$PATH:${GOPATH:-$HOME/go}/bin"
 fi
 
 # pnpm
@@ -138,8 +140,7 @@ esac
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
 
-# Added by Antigravity CLI installer
-export PATH="$HOME/.local/bin:$PATH"
-
 # Variables locales (tokens, URLs de BD, etc.) no se versionan:
 # definirlas en ~/.config/environment.d o en un archivo que no esté en el repo.
+
+typeset -U path PATH

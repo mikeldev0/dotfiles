@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Flameshot
+Comment=Deja Flameshot en segundo plano para que Impr Pant responda al instante
+Exec=flameshot
+Icon=org.flameshot.Flameshot
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
+NoDisplay=false
+Hidden=false

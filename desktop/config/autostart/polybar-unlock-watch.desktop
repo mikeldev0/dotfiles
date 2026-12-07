@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Polybar unlock watcher
+Exec="{{HOME}}/.config/polybar/watch-unlock.sh"
+Terminal=false
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

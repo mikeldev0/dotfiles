@@ -22,10 +22,6 @@ compact_prompt = """
 Keep architecture decisions, folder structure, and project conventions.
 Prioritize AGENTS.md rules.
 """
-model_catalog_json = "{{HOME}}/.codex/opencodex-catalog.json"
-# Auto-injected by opencodex
-openai_base_url = "http://127.0.0.1:10100/v1"
-
 [shell_environment_policy]
 inherit = "core"
 

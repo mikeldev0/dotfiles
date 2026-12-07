@@ -1,0 +1,94 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+  "logo": {
+    "type": "builtin",
+    "source": "linuxmint_small",
+    "padding": {
+      "left": 1,
+      "right": 3
+    },
+    "color": {
+      "1": "#9ece6a",
+      "2": "#e0af68",
+      "3": "#5f7f45"
+    }
+  },
+
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "#9ece6a",
+      "title": "#e0af68",
+      "output": "#d5d8e0",
+      "separator": "#3b4048"
+    },
+    "brightColor": false,
+    "key": {
+      "type": "icon",
+      "paddingLeft": 1
+    },
+    "showErrors": false
+  },
+
+  "modules": [
+    {
+      "type": "title",
+      "key": " ",
+      "keyIcon": "",
+      "color": {
+        "user": "#e0af68",
+        "at": "#3b4048",
+        "host": "#9ece6a"
+      }
+    },
+    {
+      "type": "separator",
+      "string": "─"
+    },
+    {
+      "type": "os",
+      "keyIcon": "󰣭"
+    },
+    {
+      "type": "kernel",
+      "keyIcon": "󰒔"
+    },
+    {
+      "type": "uptime",
+      "keyIcon": "󰅐"
+    },
+    {
+      "type": "packages",
+      "keyIcon": "󰏖"
+    },
+    {
+      "type": "shell",
+      "keyIcon": "󰆍"
+    },
+    {
+      "type": "de",
+      "keyIcon": "󰇄"
+    },
+    {
+      "type": "cpu",
+      "keyIcon": "󰻠"
+    },
+    {
+      "type": "gpu",
+      "keyIcon": "󰢮"
+    },
+    {
+      "type": "memory",
+      "keyIcon": "󰍛"
+    },
+    {
+      "type": "disk",
+      "folders": ["/"],
+      "showReadOnly": false,
+      "keyIcon": "󰋊"
+    },
+    "break",
+    "colors"
+  ]
+}
